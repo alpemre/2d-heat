@@ -1,0 +1,47 @@
+#Title of the simulation
+title microchannel
+
+# Name of the mesh information file
+minf ../microchannel/mesh0/minf
+
+# Name of the coordinates file
+mxyz ../microchannel/mesh0/mxyz
+
+# Name of the connectivity file 
+mien ../microchannel/mesh0/mien
+
+# Name of the boundary information file 
+mrng ../microchannel/mesh0/mrng
+
+# Name of the initial distribution file 
+data ../microchannel/mesh0/pres
+
+# Initial value of the temperature
+init 25.0
+
+# Diffusion coefficient
+D 116.215
+
+# Source term (heat generation)
+S 0.0
+
+# Number of face groups
+nfg 6
+
+# Boundary type and value for face groups 
+# Type 1 = Drichlet, Type 2 = Neumann, Type 3 = Mixed
+fg 1 2 100.0
+fg 2 2 0.0
+fg 3 2 0.0
+fg 4 2 0.0
+fg 5 2 0.0
+fg 6 2 0.0
+
+# Number of iterations
+iter 50000
+
+# Time step
+dt 1.0E-8
+
+# Is this a restart? No:0, Yes:1
+restart 0
