@@ -2,12 +2,9 @@ CC = icpc
 SOURCE = $(wildcard *.cpp)
 OBJECTS = $(patsubst %.cpp,%.o,$(SOURCE))
 EXECUTABLE = 2d_Unsteady_Diffusion
-CFLAGS =-O0 -g  -Wno-deprecated -Wall $(VTK_CPPFLAGS)
-#CFLAGS =-O3  -vec-report3 -Wno-deprecated -Wall $(VTK_CPPFLAGS)
-#CFLAGS =-O3 -Wno-deprecated -Wall -I/usr/include/vtk-5.8
-LDFLAGS = $(VTK_LDFLAGS)  -L$(TVLIB) -ltvheap_64 -Wl,-rpath,$(TVLIB)
-#LDFLAGS =-L/usr/lib
-#LIBS = 
+CFLAGS =-O0 -g  -Wno-deprecated -Wall -I/usr/include/vtk
+#CFLAGS =-O3 -Wno-deprecated -Wall -I/usr/include/vtk
+LDFLAGS = -L/usr/lib64/vtk  -L$(TVLIB) -ltvheap_64 -Wl,-rpath,$(TVLIB)
 LIBS = -lvtkCommon -lvtkFiltering -lvtkGraphics -lvtkIO -lvtkRendering -lvtkWidgets
 
 all: $(EXECUTABLE)
