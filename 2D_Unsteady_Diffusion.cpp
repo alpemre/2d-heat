@@ -5,9 +5,9 @@
  * Copyright   : See the copyright notice in the README file.
  * Description : This code is designed for educational purposes.
  *               - For now, everything is for 2D linear triangular elements
- *               - uses Gauss quadrature integration with 7 points
- *               - supports constant Drichlet and Neumann boundary conditions
- *               - not yet in parallel
+ *               - uses Gauss quadrature integration
+ *               - supports Drichlet and Neumann and Robin boundary conditions
+ *               - Data parallel (under development)
 ***************************************************************************************************/
 
 #include "setting.h"
@@ -56,9 +56,6 @@ int main(void)
 
 
 //==================================================================================================
-// TODO : Instead of using mrng file, apply bc using cartesian coordinates
-// TODO : how to update graphics window during runtime ?
-// TODO : Explain the input file format in README file.
-// TODO : Explain the boundary condition numbers as well (0=internal, 1=Drichlet, 2=Neumann)
+// TODO : Explain the boundary condition numbers in input file (0=internal, 1=Drichlet, 2=Neumann)
 //==================================================================================================
 
