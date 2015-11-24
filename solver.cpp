@@ -21,11 +21,11 @@ void femSolver::solve()
 ***************************************************************************************************/
 void femSolver::explicitSolver()
 {
-    int ne    = stngs->getNe();      // number of elements
-    int nn    = stngs->getNn();      // number of nodes
-    int nen   = elems->getNen();     // Number of element nodes
-    int nIter = stngs->getNIter();   // number of iterations from input file
-    double dT = stngs->getDt();      // time step size from input file
+    int ne        = stngs->getNe();     // number of elements
+    int nn        = stngs->getNn();     // number of nodes
+    int nen       = elems->getNen();    // Number of element nodes
+    int nts       = stngs->getNIter();  // number of time steps from input file
+    double dT     = stngs->getDt();     // time step size from input file
     double mass;                        // nodal mass
     double Tnew;                        // New temperature value
     double RMSerror;                    // RMS error
@@ -37,7 +37,7 @@ void femSolver::explicitSolver()
     double* T  = new double[nen];       // temporary array for current values of temperature
     double* MT = new double[nn];        // accumulated RHS
 
-    for (int iter = 0; iter < nIter; ++iter)
+    for (int its = 0; its < nts; ++its)
     {
         // Clear RHS vecor
         for (int in = 0; in < nn; ++in) MT[in] = 0.0;
@@ -76,8 +76,8 @@ void femSolver::explicitSolver()
         }
         RMSerror = sqrt(RMSerror/nn);
 
-        if(iter%1000==0)
-            cout << fixed      << "Iterations : " << iter << '\t'
+        if(its%1000==0)
+            cout << fixed      << "Time step : " << its << '\t'
                  << scientific << "RMS Error : "  << RMSerror << endl;
 
     }
